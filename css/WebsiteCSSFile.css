@@ -1,0 +1,194 @@
+/* Ensures padding and borders are included inside every element's width (prevents horizontal overflow) */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;                      /* Removes default browser edge margin */
+    padding: 0 20px 60px;           /* Adds breathing room on left, right, and bottom */
+    min-height: 100vh;              /* Guarantees body fills at least 100% of screen height */
+
+    /* '../' steps UP out of css/ to reach assets/images/ */
+    background-image: url("../assets/images/portfoliobackground.jpg");
+    background-repeat: no-repeat;
+    background-size: cover;         /* Scales background image to cover full screen without white gaps */
+    background-position: center center;
+    background-attachment: fixed;   /* Keeps background fixed while foreground content scrolls */
+    font-family: 'MV Boli', 'Segoe UI', sans-serif;
+}
+
+/* Centers main content column on large desktop screens */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* clamp(min, preferred, max) makes headings scale smoothly between phones and monitors */
+h1 {
+    font-size: clamp(2.2rem, 5vw, 4.5rem);
+    font-weight: bold;
+    background-color: whitesmoke;
+    border: 10px ridge tan;
+    padding: 10px 20px;
+}
+
+h2 {
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+}
+
+h3 {
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    color: tan;
+    text-align: left;
+}
+
+p, ul {
+    font-size: clamp(1.1rem, 2vw, 1.5rem);
+}
+
+/* Shared alignment and color classes */
+.center {
+    text-align: center;
+    color: tan;
+}
+
+.left {
+    text-align: left;
+    color: tan;
+}
+
+/* Download Resume button styling */
+.pdf button {
+    margin-top: 24px;
+    padding: 12px 24px;
+    font-family: inherit;
+    font-size: 1.2rem;
+    font-weight: bold;
+    background-color: tan;
+    color: #1f1f1f;
+    border: 4px ridge #8b7355;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.pdf button:hover {
+    background-color: #d2b48c;
+}
+
+/* =========================================================
+   NEW SPARK 1: HOMEPAGE TYPEWRITER BANNER
+   ========================================================= */
+.typewriter-box {
+    text-align: center;
+    font-size: clamp(1.3rem, 2.8vw, 2rem);
+    font-weight: bold;
+    color: #1f1f1f;
+    background-color: rgba(245, 245, 245, 0.92); /* Slightly translucent whitesmoke card */
+    border: 5px ridge tan;
+    border-radius: 8px;
+    padding: 12px 20px;
+    max-width: 720px;
+    margin: 24px auto;
+}
+
+#typed-role {
+    color: darkgoldenrod;           /* Highlights the rotating specialty in gold */
+}
+
+/* Blinking terminal cursor animation */
+.cursor {
+    display: inline-block;
+    margin-left: 3px;
+    color: darkgoldenrod;
+    animation: blink 0.8s infinite; /* Repeats the 'blink' keyframes every 0.8 seconds */
+}
+
+@keyframes blink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+/* =========================================================
+   NEW SPARK 2: PROJECT FILTER BUTTONS & HOVER CARDS
+   ========================================================= */
+.filter-bar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 28px 0;
+}
+
+.filter-btn {
+    padding: 10px 20px;
+    font-family: inherit;
+    font-size: 1.15rem;
+    font-weight: bold;
+    background-color: whitesmoke;
+    color: #1f1f1f;
+    border: 4px ridge tan;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.filter-btn:hover {
+    transform: translateY(-2px);    /* Subtle lift on hover */
+    background-color: #f3e5ab;
+}
+
+/* Highlights the currently selected filter button */
+.filter-btn.active {
+    background-color: tan;
+    color: #1f1f1f;
+}
+
+/* Translucent card wrapper around each project with hover lift */
+.project-card {
+    background-color: rgba(245, 245, 245, 0.92);
+    border: 6px ridge tan;
+    border-radius: 10px;
+    padding: 16px 24px;
+    margin-bottom: 24px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Class toggled by JavaScript to hide filtered-out projects */
+.project-card.hidden {
+    display: none;
+}
+
+/* =========================================================
+   NEW SPARK 3: TOP SCROLL PROGRESS BAR & SCROLL-REVEAL
+   ========================================================= */
+
+/* Fixed gold bar at the top of the screen showing how far down the user has scrolled */
+.scroll-progress {
+    position: fixed;                /* Pins bar to the browser viewport even while scrolling */
+    top: 0;
+    left: 0;
+    height: 6px;                    /* Thin, sleek progress bar height */
+    width: 0%;                      /* Starts at 0% width; JavaScript updates this dynamically */
+    background: linear-gradient(90deg, tan, darkgoldenrod); /* Warm gold gradient matching your theme */
+    z-index: 2000;                  /* Sits above the nav bar and sliding menu */
+    transition: width 0.08s ease-out; /* Smooths out rapid scroll wheel ticks */
+}
+
+/* Starting hidden state applied by JavaScript to elements before they scroll into view */
+.reveal {
+    opacity: 0;                     /* Completely invisible before entering the viewport */
+    transform: translateY(28px);    /* Shifted 28px downward so it glides upward on reveal */
+    transition: opacity 0.65s ease-out, transform 0.65s ease-out; /* Smooth 0.65s fade + slide */
+    will-change: opacity, transform; /* Hints the GPU to hardware-accelerate the animation */
+}
+
+/* Final visible state added by JavaScript when the element enters the screen */
+.reveal.visible {
+    opacity: 1;                     /* Fully opaque */
+    transform: translateY(0);       /* Glides back to its natural resting position */
+}

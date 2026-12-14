@@ -1,0 +1,81 @@
+<!DOCTYPE html> <!-- Declares HTML5 document standard -->
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | Joseph Drakes</title>
+
+    <!-- '../' steps UP one folder out of pages/ back to root, then down into css/ and js/ -->
+    <link rel="stylesheet" href="../css/menu.css">
+    <link rel="stylesheet" href="../css/WebsiteCSSFile.css">
+    <script src="../js/menu.js" defer></script>
+</head>
+
+<body>
+    <div class="off-screen-menu">
+        <h2 class="center">Table of Contents</h2>
+        <ul>
+            <!-- '../index.html' steps up to root; sibling pages stay in pages/ -->
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="WhoamI.html">Who am I?</a></li>
+            <li><a href="Projects.html">Projects</a></li>
+            <li><a href="Resume.html">Resume</a></li>
+            <li><a href="Certifications.html">Certifications</a></li>
+            <li><a href="Contact.html">Contact</a></li>
+        </ul>
+    </div>
+
+    <nav>
+        <div class="ham-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <main>
+        <h1 class="center">Projects</h1>
+
+        <!-- NEW SPARK: Interactive Filter Buttons using custom 'data-filter' attributes -->
+        <div class="filter-bar">
+            <button type="button" class="filter-btn active" data-filter="all">All Projects</button>
+            <button type="button" class="filter-btn" data-filter="hardware">Hardware &amp; Embedded</button>
+            <button type="button" class="filter-btn" data-filter="software">Cloud &amp; Software</button>
+        </div>
+
+        <!-- Each project card carries a 'data-category' attribute so JavaScript knows when to show/hide it -->
+        <section class="projects-grid">
+            <article class="project-card" data-category="software">
+                <h2 class="left">Portfolio Website</h2>
+                <ul>
+                    <li>Built this multi-page website using HTML, CSS, and JavaScript to display my background and engineering work.</li>
+                    <li>Learned how to host and deploy static web assets using AWS cloud infrastructure.</li>
+                </ul>
+            </article>
+
+            <article class="project-card" data-category="hardware">
+                <h2 class="left">Temperature &amp; Humidity Sensor</h2>
+                <ul>
+                    <li>Built a microcontroller sensor circuit that logs ambient temperature and humidity readings every 5 seconds.</li>
+                    <li>Created an Excel spreadsheet to analyze the relationship between humidity and temperature over time.</li>
+                </ul>
+            </article>
+
+            <article class="project-card" data-category="hardware">
+                <h2 class="left">Solar-Powered Thermal-Tracking Arduino</h2>
+                <ul>
+                    <li>Designed and built a solar-powered Arduino microcontroller system that detects and tracks the orientation of ambient thermal energy.</li>
+                </ul>
+            </article>
+
+            <article class="project-card" data-category="software">
+                <h2 class="left">AWS Cloud WireGuard VPN Gateway</h2>
+                <ul>
+                    <li>Configured and deployed a private WireGuard VPN gateway on an AWS EC2 Linux instance.</li>
+                </ul>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

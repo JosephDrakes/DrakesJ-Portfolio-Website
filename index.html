@@ -1,0 +1,73 @@
+<!DOCTYPE html> <!-- Tells the browser to render using modern HTML5 standards -->
+<html lang="en"> <!-- Root wrapper for the entire webpage; declares English for screen readers/SEO -->
+
+<head>
+    <!-- <head> holds page metadata, stylesheets, and scripts (never visible page content) -->
+    <meta charset="UTF-8"> <!-- Supports special characters like dashes and accents -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Scales page properly on mobile screens -->
+    <title>Joseph Drakes's Website</title>
+    <meta name="description" content="This is Joseph Drakes's Website">
+
+    <!-- Links external CSS files inside the css/ folder -->
+    <link rel="stylesheet" href="css/menu.css">
+    <link rel="stylesheet" href="css/WebsiteCSSFile.css">
+
+    <!-- 'defer' tells the browser to download menu.js now, but wait until the HTML <body> finishes loading before running it -->
+    <script src="js/menu.js" defer></script>
+</head>
+
+<body>
+    <!-- Sliding off-screen navigation drawer -->
+    <div class="off-screen-menu">
+        <h2 class="center">Table of Contents</h2>
+        <ul>
+            <!-- Root index.html links directly to index.html and steps down into pages/ for subpages -->
+            <li><a href="index.html">Home</a></li>
+            <li><a href="pages/WhoamI.html">Who am I?</a></li>
+            <li><a href="pages/Projects.html">Projects</a></li>
+            <li><a href="pages/Resume.html">Resume</a></li>
+            <li><a href="pages/Certifications.html">Certifications</a></li>
+            <li><a href="pages/Contact.html">Contact</a></li>
+        </ul>
+    </div>
+
+    <!-- Top navigation bar containing the 3-line hamburger toggle icon -->
+    <nav>
+        <div class="ham-menu">
+            <span></span> <!-- Top bar -->
+            <span></span> <!-- Middle bar -->
+            <span></span> <!-- Bottom bar -->
+        </div>
+    </nav>
+
+    <!-- Main centered content container -->
+    <main>
+        <h1 class="center">Joseph Drakes's Homepage</h1>
+
+        <!-- NEW SPARK: Live Typewriter Banner driven by JavaScript (#typed-role) -->
+        <div class="typewriter-box">
+            <span>Exploring: </span>
+            <span id="typed-role">Autonomous Robotics</span><span class="cursor">|</span>
+        </div>
+
+        <!-- Flexbox container displaying your 3 portraits side-by-side on desktop and stacked on mobile -->
+        <div class="image-container">
+            <img src="assets/images/serious.jpg" alt="Portrait of Joseph Drakes">
+            <img src="assets/images/Homepage_Photo.jpg" alt="Joseph Drakes smiling">
+            <img src="assets/images/high.jpg" alt="Joseph Drakes outdoors">
+        </div>
+
+        <section>
+            <h2 class="center">Introduction</h2>
+            <p>
+                Hello! My name is Joseph Drakes and I am a sophomore attending Hampton University as a Computer 
+                Engineer. I have always enjoyed creating, whether it was K'nex or robotics. I am very interested 
+                in autonomous robotics and how you can incorporate AI into various technological systems. I am very interested in 
+                how the software works with the hardware to ultimately create a finished product. I
+                am building up my coding skills within Python and JavaScript and have experience with soldering
+                and making circuits.
+            </p>
+        </section>
+    </main>
+</body>
+</html>
