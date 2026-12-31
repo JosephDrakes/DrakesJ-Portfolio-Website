@@ -1,73 +1,247 @@
-<!DOCTYPE html> <!-- Tells the browser to render using modern HTML5 standards -->
-<html lang="en"> <!-- Root wrapper for the entire webpage; declares English for screen readers/SEO -->
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <!-- <head> holds page metadata, stylesheets, and scripts (never visible page content) -->
-    <meta charset="UTF-8"> <!-- Supports special characters like dashes and accents -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Scales page properly on mobile screens -->
-    <title>Joseph Drakes's Website</title>
-    <meta name="description" content="This is Joseph Drakes's Website">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Joseph Estevan Drakes | Computer Engineering</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111111;
+      --muted: #4b5563;
+      --border: #d1d5db;
+      --accent: #000000;
+    }
 
-    <!-- Links external CSS files inside the css/ folder -->
-    <link rel="stylesheet" href="css/menu.css">
-    <link rel="stylesheet" href="css/WebsiteCSSFile.css">
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
-    <!-- 'defer' tells the browser to download menu.js now, but wait until the HTML <body> finishes loading before running it -->
-    <script src="js/menu.js" defer></script>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 3.5rem;
+    }
+
+    /* Header */
+    header {
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.25rem;
+      margin-top: 0.9rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    a:hover {
+      background-color: var(--accent);
+      color: var(--bg);
+      text-decoration: none;
+    }
+
+    /* Sections */
+    section {
+      margin-bottom: 2rem;
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.3rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Project & Experience Items */
+    .item {
+      margin-bottom: 1.25rem;
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.25rem;
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+    }
+
+    .item-meta {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .stack {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin: 0.15rem 0 0.35rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    p {
+      font-size: 0.95rem;
+    }
+
+    ul {
+      padding-left: 1.15rem;
+      margin-top: 0.25rem;
+      font-size: 0.95rem;
+    }
+
+    li {
+      margin-bottom: 0.25rem;
+    }
+
+    /* Skills Grid */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.45rem;
+      font-size: 0.93rem;
+    }
+
+    .skills-grid strong {
+      font-weight: 700;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1rem;
+      margin-top: 2.5rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* Mobile tweaks */
+    @media (max-width: 520px) {
+      body {
+        padding: 1.5rem 1rem 2.5rem;
+      }
+      .item-header {
+        flex-direction: column;
+      }
+    }
+  </style>
 </head>
-
 <body>
-    <!-- Sliding off-screen navigation drawer -->
-    <div class="off-screen-menu">
-        <h2 class="center">Table of Contents</h2>
-        <ul>
-            <!-- Root index.html links directly to index.html and steps down into pages/ for subpages -->
-            <li><a href="index.html">Home</a></li>
-            <li><a href="pages/WhoamI.html">Who am I?</a></li>
-            <li><a href="pages/Projects.html">Projects</a></li>
-            <li><a href="pages/Resume.html">Resume</a></li>
-            <li><a href="pages/Certifications.html">Certifications</a></li>
-            <li><a href="pages/Contact.html">Contact</a></li>
-        </ul>
-    </div>
 
-    <!-- Top navigation bar containing the 3-line hamburger toggle icon -->
-    <nav>
-        <div class="ham-menu">
-            <span></span> <!-- Top bar -->
-            <span></span> <!-- Middle bar -->
-            <span></span> <!-- Bottom bar -->
-        </div>
+  <header>
+    <h1>Joseph Estevan Drakes</h1>
+    <p class="subtitle">Computer Engineering Sophomore, Hampton University (GPA: 3.32) — Autonomous Robotics, Embedded Systems &amp; Cloud</p>
+    <nav class="links" aria-label="Primary links">
+      <a href="resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+      <a href="https://github.com/JosephDrakes" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/YOUR-LINKEDIN" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:joseph.drakes@my.hamptonu.edu">Email</a>
     </nav>
+  </header>
 
-    <!-- Main centered content container -->
-    <main>
-        <h1 class="center">Joseph Drakes's Homepage</h1>
+  <main>
+    <section id="projects">
+      <h2>Selected Projects</h2>
 
-        <!-- NEW SPARK: Live Typewriter Banner driven by JavaScript (#typed-role) -->
-        <div class="typewriter-box">
-            <span>Exploring: </span>
-            <span id="typed-role">Autonomous Robotics</span><span class="cursor">|</span>
+      <article class="item">
+        <div class="item-header">
+          <span class="item-title">Solar-Powered Thermal-Tracking Arduino System</span>
+          <span class="item-meta">Sep 2026</span>
         </div>
+        <div class="stack">Arduino / C++ / Temperature &amp; Humidity Sensors / Circuit Design</div>
+        <p>Built a solar-powered microcontroller system that reads ambient thermal conditions and adjusts tracking behavior to maximize exposure. Wired sensor circuits, verified power draw, and debugged sensor polling routines on the bench.</p>
+      </article>
 
-        <!-- Flexbox container displaying your 3 portraits side-by-side on desktop and stacked on mobile -->
-        <div class="image-container">
-            <img src="assets/images/serious.jpg" alt="Portrait of Joseph Drakes">
-            <img src="assets/images/Homepage_Photo.jpg" alt="Joseph Drakes smiling">
-            <img src="assets/images/high.jpg" alt="Joseph Drakes outdoors">
+      <article class="item">
+        <div class="item-header">
+          <span class="item-title">Smart LED Chessboard &amp; Engine Coach <span class="item-meta">(In Development)</span></span>
+          <span class="item-meta">Dec 2026</span>
         </div>
+        <div class="stack">Embedded Hardware / Addressable LEDs / Chess Engine Integration</div>
+        <p>Designing a physical chessboard that illuminates legal moves and engine feedback directly on the board. Completed hardware component selection and system architecture planning.</p>
+      </article>
 
-        <section>
-            <h2 class="center">Introduction</h2>
-            <p>
-                Hello! My name is Joseph Drakes and I am a sophomore attending Hampton University as a Computer 
-                Engineer. I have always enjoyed creating, whether it was K'nex or robotics. I am very interested 
-                in autonomous robotics and how you can incorporate AI into various technological systems. I am very interested in 
-                how the software works with the hardware to ultimately create a finished product. I
-                am building up my coding skills within Python and JavaScript and have experience with soldering
-                and making circuits.
-            </p>
-        </section>
-    </main>
+      <article class="item">
+        <div class="item-header">
+          <span class="item-title">AWS WireGuard VPN Gateway <span class="item-meta">(Archived)</span></span>
+          <span class="item-meta">Jul – Oct 2026</span>
+        </div>
+        <div class="stack">AWS EC2 / Elastic IP / Linux / WireGuard</div>
+        <p>Provisioned and configured a self-hosted WireGuard VPN on an AWS EC2 instance with an Elastic IP for encrypted tunneling. Documented the setup and later decommissioned the instance to eliminate ongoing cloud hosting costs.</p>
+      </article>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+
+      <article class="item">
+        <div class="item-header">
+          <span class="item-title">Department of the Navy HBCU/MI Student Intern — DHA IPT</span>
+          <span class="item-meta">Summer 2026</span>
+        </div>
+        <ul>
+          <li>Managed AWS Cloud infrastructure, including EC2 instance templates and S3 buckets, and executed Linux command-line administration tasks.</li>
+          <li>Built an automated Microsoft Power Automate workflow to streamline internal operational tasks.</li>
+          <li>Assembled and tested RJ-45 Ethernet cabling, studied non-GPS navigation fundamentals, and embarked on active Naval vessels.</li>
+          <li>Delivered the final internship presentation to program leadership, receiving commendation from a program director.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="skills">
+      <h2>Technical Skills &amp; Coursework</h2>
+      <div class="skills-grid">
+        <div><strong>Hardware &amp; Circuits:</strong> Arduino, Soldering, Ethernet Cabling (RJ-45), Multisim, MATLAB</div>
+        <div><strong>Software &amp; Tools:</strong> Java, C++, PowerShell, VS Code, jGRASP, Git/GitHub, Linux</div>
+        <div><strong>Cloud &amp; Automation:</strong> AWS (EC2, S3, IAM, Systems Manager), Microsoft Power Automate</div>
+        <div><strong>Certifications:</strong> AWS Technical Essentials, IBM Design Thinking</div>
+        <div><strong>Relevant Coursework:</strong> Circuit Analysis, Digital Electronics, Differential Equations, Java Programming, Physics I &amp; II</div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Open to Summer 2027 internships (Software, Hardware, Electrical, Robotics)</span>
+    <span>Hampton, VA / Atlanta, GA</span>
+  </footer>
+
 </body>
 </html>
